@@ -46,3 +46,9 @@
     width: 4em;
     margin-bottom: var(--space-10);
 }
+/* 인쇄물(포트폴리오 PDF)에는 사이트 바닥글을 넣지 않는다. */
+@media print {
+  .footer {
+    display: none;
+  }
+}

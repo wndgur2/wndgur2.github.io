@@ -28,3 +28,13 @@
     }
 
 }
+@media print {
+    .container {
+        padding-top: 0;
+    }
+
+    .bodyContainer {
+        width: auto;
+        margin: 0;
+    }
+}

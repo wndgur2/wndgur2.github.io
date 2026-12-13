@@ -7,6 +7,7 @@ import {
   renderHomePage,
   renderPostPage,
   renderRobots,
+  renderPortfolioPage,
   renderSitemap,
 } from '../static-pages.js'
 
@@ -132,9 +133,28 @@ describe('renderSitemap', () => {
     const xml = renderSitemap([POST])
 
     expect(xml).toContain('<loc>https://wndgur2.github.io/</loc>')
+    expect(xml).toContain('<loc>https://wndgur2.github.io/portfolio</loc>')
     expect(xml).toContain(
       `<loc>https://wndgur2.github.io/post/${encodeURIComponent('도둑질')}</loc>`,
     )
+  })
+})
+
+describe('renderPortfolioPage', () => {
+  it('fills the head and body blocks for /portfolio', () => {
+    const html = renderPortfolioPage(TEMPLATE, {
+      title: 'Portfolio',
+      description: 'A & B',
+      image: '/images/x.jpeg',
+    })
+
+    expect(html).toContain('<title>Portfolio | 이중혁 블로그</title>')
+    expect(html).toContain(
+      '<link rel="canonical" href="https://wndgur2.github.io/portfolio" />',
+    )
+    expect(html).toContain('content="https://wndgur2.github.io/images/x.jpeg"')
+    expect(html).toContain('<p>A &amp; B</p>')
+    expect(html).toContain('<div id="root"></div>')
   })
 })
 

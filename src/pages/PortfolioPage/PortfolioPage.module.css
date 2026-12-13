@@ -1,0 +1,483 @@
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  color: var(--color-text);
+  line-height: 1.6;
+}
+
+.link {
+  color: var(--color-link);
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+/* ---- 표지 ---- */
+.hero {
+  padding: var(--space-30) 0 var(--space-20);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.heroKicker {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-subtle);
+  letter-spacing: 0.04em;
+}
+
+.heroName {
+  margin: var(--space-4) 0 0;
+  font-size: var(--font-size-root-xl);
+  line-height: 1.2;
+}
+
+.heroTitle {
+  margin: var(--space-4) 0 0;
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  color: var(--color-text-accent);
+}
+
+.heroTagline {
+  margin: var(--space-4) 0 0;
+  color: var(--color-text-muted);
+}
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5) var(--space-15);
+  margin: var(--space-15) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--font-size-sm);
+}
+
+.download {
+  padding: var(--space-2) var(--space-10);
+  border: 1px solid var(--color-link);
+  border-radius: var(--radius-pill);
+}
+
+/* ---- 섹션 ---- */
+.section {
+  padding-top: var(--space-30);
+}
+
+.sectionTitle {
+  margin: 0 0 var(--space-12);
+  font-size: var(--font-size-xl);
+}
+
+.about p {
+  margin: 0 0 var(--space-8);
+  color: var(--color-text-muted);
+}
+
+/* ---- 한눈에 보기 ---- */
+.highlights {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: var(--space-10);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.highlight {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-12);
+  border: 1px solid var(--color-border-muted);
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+}
+
+.highlightValue {
+  font-size: var(--font-size-xl);
+  color: var(--color-accent);
+}
+
+.highlightLabel {
+  font-weight: 700;
+}
+
+.highlightDetail {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-subtle);
+}
+
+/* ---- 프로젝트 ---- */
+.toc ol {
+  margin: 0 0 var(--space-10);
+  padding-left: var(--space-15);
+}
+
+.toc li {
+  margin: var(--space-2) 0;
+  list-style: decimal;
+}
+
+.tocBadge {
+  margin-left: var(--space-8);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-subtle);
+}
+
+.project {
+  margin-top: var(--space-20);
+  padding: var(--space-20);
+  border: 1px solid var(--color-border-muted);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  scroll-margin-top: var(--space-50);
+}
+
+.projectHeader {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-8);
+}
+
+.projectTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  margin: 0;
+  font-size: var(--font-size-xl);
+}
+
+.status {
+  padding: var(--space-1) var(--space-8);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-2xs);
+  font-weight: 400;
+  color: var(--color-text-subtle);
+}
+
+.projectSubtitle {
+  margin: var(--space-2) 0 0;
+  color: var(--color-text-muted);
+}
+
+.badge {
+  margin: 0;
+  padding: var(--space-3) var(--space-10);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-muted);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  color: var(--color-text-accent);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-20);
+  margin: var(--space-12) 0;
+  font-size: var(--font-size-sm);
+}
+
+.meta div {
+  display: flex;
+  gap: var(--space-5);
+}
+
+.meta dt {
+  color: var(--color-text-subtle);
+}
+
+.meta dd {
+  margin: 0;
+}
+
+.projectBody {
+  display: flex;
+  gap: var(--space-20);
+}
+
+.projectText {
+  flex: 1;
+  min-width: 0;
+}
+
+.projectText > p {
+  margin: 0 0 var(--space-6);
+}
+
+.why {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.subheading {
+  margin: var(--space-12) 0 var(--space-4);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-subtle);
+}
+
+.bullets {
+  margin: 0;
+  padding-left: var(--space-12);
+}
+
+.bullets li {
+  margin: var(--space-2) 0;
+  list-style: disc;
+}
+
+.projectImage {
+  flex: 0 0 280px;
+  width: 280px;
+  aspect-ratio: 8 / 5;
+  object-fit: cover;
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border-muted);
+}
+
+.projectFooter {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-8);
+  margin-top: var(--space-15);
+}
+
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stack li {
+  padding: var(--space-1) var(--space-6);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg-muted);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-10);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--font-size-sm);
+}
+
+/* ---- 그 밖의 프로젝트 ---- */
+.sideGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sideCard {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--color-border-muted);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+}
+
+.sideImage {
+  width: 100%;
+  aspect-ratio: 8 / 5;
+  object-fit: cover;
+}
+
+.sideText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding: var(--space-12);
+  font-size: var(--font-size-sm);
+}
+
+.sideText p {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.sideTitle {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 0;
+  font-size: var(--font-size-lg);
+}
+
+.sidePeriod {
+  font-size: var(--font-size-xs);
+  font-weight: 400;
+  color: var(--color-text-subtle);
+}
+
+/* ---- 기술 ---- */
+.legend {
+  margin: 0 0 var(--space-10);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-subtle);
+}
+
+.skillGroups {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-20);
+}
+
+.skillGroup {
+  margin: 0 0 var(--space-6);
+  font-size: var(--font-size-lg);
+}
+
+.skills {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skills li {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: var(--space-8);
+}
+
+.skillName {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-8);
+  font-weight: 700;
+}
+
+.level {
+  letter-spacing: 0.1em;
+  color: var(--color-accent);
+}
+
+.levelEmpty {
+  color: var(--color-border);
+}
+
+.skillNote {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-subtle);
+}
+
+/* ---- 학력 · 수상 · 자격 ---- */
+.columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-20);
+}
+
+.timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--font-size-sm);
+}
+
+.timeline li {
+  display: grid;
+  grid-template-columns: 6.5em 1fr;
+  gap: var(--space-8);
+  margin-bottom: var(--space-8);
+}
+
+.date {
+  color: var(--color-text-subtle);
+  font-variant-numeric: tabular-nums;
+}
+
+.detail {
+  display: block;
+  color: var(--color-text-subtle);
+}
+
+@media screen and (max-width: 768px) {
+  .page {
+    padding: 0 var(--space-12);
+  }
+
+  .projectBody {
+    flex-direction: column-reverse;
+  }
+
+  .projectImage {
+    flex-basis: auto;
+    width: 100%;
+  }
+
+  .skillGroups,
+  .columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- 인쇄 (PDF) ---- */
+@media print {
+  .page {
+    max-width: none;
+    /* stylelint-disable-next-line declaration-property-value-allowed-list -- 인쇄물은 화면 배율과 무관하게 A4 본문 크기로 고정한다. */
+    font-size: 10pt;
+  }
+
+  .noPrint {
+    display: none;
+  }
+
+  .hero {
+    padding-top: 0;
+  }
+
+  .section {
+    padding-top: var(--space-20);
+  }
+
+  .sectionTitle,
+  .projectHeader {
+    break-after: avoid;
+  }
+
+  .project,
+  .sideCard,
+  .highlight,
+  .timeline li,
+  .skills li {
+    break-inside: avoid;
+  }
+
+  .project {
+    padding: var(--space-15);
+  }
+
+  .projectImage {
+    flex-basis: 200px;
+    width: 200px;
+  }
+
+  .sideGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .link {
+    color: var(--color-text);
+  }
+}

@@ -57,3 +57,10 @@
     display: none;
   }
 }
+
+/* 인쇄물(포트폴리오 PDF)에는 사이트 머리글을 넣지 않는다. */
+@media print {
+  .header {
+    display: none;
+  }
+}
