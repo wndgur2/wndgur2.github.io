@@ -84,6 +84,19 @@
   opacity: 0.7;
 }
 
+/* 좁은 화면에서는 슬라이드를 읽을 수 있는 크기로 두고 가로로 넘겨 본다 */
+@media (max-width: 960px) {
+  .deck {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+  }
+
+  .slide {
+    flex: none;
+    width: 960px;
+  }
+}
+
 @media print {
   .toolbar {
     display: none;
