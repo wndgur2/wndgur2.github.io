@@ -200,8 +200,48 @@ export function renderHomePage(template, posts) {
   )
 }
 
+export const PORTFOLIO_PATH = '/portfolio'
+
+/**
+ * 포트폴리오 페이지(/portfolio)를 직접 열거나 공유할 때 쓸 정적 HTML을 만든다.
+ * 본문은 앱이 그리고, 여기서는 제목·설명·미리보기와 JS 없는 크롤러용 요약만 넣는다.
+ */
+export function renderPortfolioPage(template, { title, description, image }) {
+  const url = `${SITE_URL}${PORTFOLIO_PATH}`
+  const fullTitle = `${title} | ${SITE_TITLE}`
+  const meta = (key, name, content) =>
+    `<meta ${key}="${name}" content="${escapeHtml(content)}" />`
+
+  const head = [
+    `<title>${escapeHtml(fullTitle)}</title>`,
+    meta('name', 'description', description),
+    `<link rel="canonical" href="${escapeHtml(url)}" />`,
+    meta('property', 'og:site_name', SITE_TITLE),
+    meta('property', 'og:locale', 'ko_KR'),
+    meta('property', 'og:type', 'profile'),
+    meta('property', 'og:title', fullTitle),
+    meta('property', 'og:description', description),
+    meta('property', 'og:url', url),
+    meta('property', 'og:image', `${SITE_URL}${image}`),
+    meta('name', 'twitter:card', 'summary_large_image'),
+  ].join('\n  ')
+
+  return replaceBlock(
+    replaceBlock(template, 'head', head),
+    'body',
+    `<noscript>
+    <h1>${escapeHtml(title)}</h1>
+    <p>${escapeHtml(description)}</p>
+  </noscript>`,
+  )
+}
+
 export function renderSitemap(posts) {
-  const urls = [`${SITE_URL}/`, ...posts.map(getPostUrl)]
+  const urls = [
+    `${SITE_URL}/`,
+    `${SITE_URL}${PORTFOLIO_PATH}`,
+    ...posts.map(getPostUrl),
+  ]
     .map(url => `  <url><loc>${escapeHtml(url)}</loc></url>`)
     .join('\n')
 

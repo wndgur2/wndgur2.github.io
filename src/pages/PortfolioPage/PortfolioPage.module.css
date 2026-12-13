@@ -1,0 +1,390 @@
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  color: var(--color-text);
+  line-height: 1.6;
+}
+
+.link {
+  color: var(--color-link);
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+/* ---- 표지 ---- */
+.hero {
+  padding: var(--space-30) 0 var(--space-20);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.heroKicker {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-subtle);
+  letter-spacing: 0.04em;
+}
+
+.heroName {
+  margin: var(--space-4) 0 0;
+  font-size: var(--font-size-root-xl);
+  line-height: 1.2;
+}
+
+.heroTitle {
+  margin: var(--space-8) 0 0;
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  color: var(--color-text-accent);
+}
+
+.heroTagline {
+  margin: var(--space-4) 0 0;
+  color: var(--color-text-muted);
+}
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5) var(--space-15);
+  margin: var(--space-15) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--font-size-sm);
+}
+
+.download {
+  padding: var(--space-2) var(--space-10);
+  border: 1px solid var(--color-link);
+  border-radius: var(--radius-pill);
+}
+
+/* ---- 섹션 ---- */
+.section {
+  padding-top: var(--space-30);
+}
+
+.sectionTitle {
+  margin: 0 0 var(--space-12);
+  font-size: var(--font-size-xl);
+}
+
+.about p {
+  margin: 0 0 var(--space-8);
+  color: var(--color-text-muted);
+}
+
+/* ---- 프로젝트 ---- */
+.toc ol {
+  margin: 0 0 var(--space-10);
+  padding-left: var(--space-15);
+}
+
+.toc li {
+  margin: var(--space-2) 0;
+  list-style: decimal;
+}
+
+.tocBadge {
+  margin-left: var(--space-8);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-subtle);
+}
+
+.project {
+  margin-top: var(--space-20);
+  padding: var(--space-20);
+  border: 1px solid var(--color-border-muted);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  scroll-margin-top: var(--space-50);
+}
+
+.projectHeader {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-8);
+}
+
+.projectTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  margin: 0;
+  font-size: var(--font-size-xl);
+}
+
+.projectSubtitle {
+  margin: var(--space-2) 0 0;
+  color: var(--color-text-muted);
+}
+
+.badge {
+  margin: 0;
+  padding: var(--space-3) var(--space-10);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-muted);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  color: var(--color-text-accent);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-20);
+  margin: var(--space-12) 0;
+  font-size: var(--font-size-sm);
+}
+
+.meta div {
+  display: flex;
+  gap: var(--space-5);
+}
+
+.meta dt {
+  color: var(--color-text-subtle);
+}
+
+.meta dd {
+  margin: 0;
+}
+
+.subheading {
+  margin: var(--space-12) 0 var(--space-4);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-subtle);
+}
+
+.bullets {
+  margin: 0;
+  padding-left: var(--space-12);
+}
+
+.bullets li {
+  margin: var(--space-2) 0;
+  list-style: disc;
+}
+
+.projectFooter {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-8);
+  margin-top: var(--space-15);
+}
+
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stack li {
+  padding: var(--space-1) var(--space-6);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg-muted);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-10);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--font-size-sm);
+}
+
+/* ---- 기술 ---- */
+.skillGroups {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-20);
+}
+
+.skillGroup {
+  margin: 0 0 var(--space-6);
+  font-size: var(--font-size-lg);
+}
+
+.skills {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skills li {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: var(--space-8);
+}
+
+.skillName {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-8);
+  font-weight: 700;
+}
+
+.skillNotes {
+  margin: var(--space-2) 0 0;
+  padding-left: var(--space-12);
+  font-size: var(--font-size-sm);
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.skillNotes li {
+  margin: 0;
+  list-style: disc;
+}
+
+.etc {
+  margin-top: var(--space-12);
+}
+
+/* ---- 프로젝트 이미지 ---- */
+.cover {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  margin-bottom: var(--space-15);
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border-muted);
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-10);
+  margin: var(--space-15) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gallery img {
+  display: block;
+  width: 100%;
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border-muted);
+}
+
+.subBullets {
+  margin: var(--space-2) 0 0;
+  padding-left: var(--space-12);
+}
+
+.subBullets li {
+  list-style: circle;
+}
+
+.linkNote {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-subtle);
+}
+
+/* ---- 학력 · 수상 · 자격 ---- */
+.columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-20);
+}
+
+.timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--font-size-sm);
+}
+
+.timeline li {
+  display: grid;
+  grid-template-columns: 6.5em 1fr;
+  gap: var(--space-8);
+  margin-bottom: var(--space-8);
+}
+
+.date {
+  color: var(--color-text-subtle);
+  font-variant-numeric: tabular-nums;
+}
+
+.detail {
+  display: block;
+  color: var(--color-text-subtle);
+}
+
+.thanks {
+  margin: var(--space-30) 0 var(--space-20);
+  text-align: center;
+  font-size: var(--font-size-lg);
+  color: var(--color-text-muted);
+}
+
+@media screen and (max-width: 768px) {
+  .page {
+    padding: 0 var(--space-12);
+  }
+
+  .gallery,
+  .skillGroups,
+  .columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- 인쇄 (PDF) ---- */
+@media print {
+  .page {
+    max-width: none;
+    /* stylelint-disable-next-line declaration-property-value-allowed-list -- 인쇄물은 화면 배율과 무관하게 A4 본문 크기로 고정한다. */
+    font-size: 10pt;
+  }
+
+  .noPrint {
+    display: none;
+  }
+
+  .hero {
+    padding-top: 0;
+  }
+
+  .section {
+    padding-top: var(--space-20);
+  }
+
+  .sectionTitle,
+  .projectHeader {
+    break-after: avoid;
+  }
+
+  .projectHeader,
+  .meta,
+  .cover,
+  .gallery,
+  .timeline li,
+  .skills li {
+    break-inside: avoid;
+  }
+
+  .project {
+    padding: var(--space-15);
+    break-before: page;
+  }
+
+  .link {
+    color: var(--color-text);
+  }
+}

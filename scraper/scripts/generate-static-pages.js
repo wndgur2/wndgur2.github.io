@@ -4,6 +4,7 @@ import path from 'node:path'
 
 import {
   renderHomePage,
+  renderPortfolioPage,
   renderPostPage,
   renderRobots,
   renderSitemap,
@@ -67,6 +68,18 @@ async function main() {
         'utf8',
       ),
     ),
+  )
+
+  // GitHub Pages는 /portfolio 요청에 portfolio.html을 200으로 응답한다.
+  await writeFile(
+    path.join(OUT_DIR, 'portfolio.html'),
+    renderPortfolioPage(template, {
+      title: '이중혁 포트폴리오',
+      description:
+        '스스로 움직이는 개발자 이중혁의 포트폴리오. Cat Chess, Bee Careful, PWAndora, 개인 기술 블로그, 땅땅땅, Memento.',
+      image: '/images/wndgur2.github.io.jpeg',
+    }),
+    'utf8',
   )
 
   await writeFile(

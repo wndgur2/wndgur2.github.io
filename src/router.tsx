@@ -7,6 +7,7 @@ const DefaultLayout = lazy(() => import('@/layouts/DefaultLayout'))
 const HomePage = lazy(() => import('@/pages/HomePage'))
 const KnowledgeGraphPage = lazy(() => import('@/pages/KnowledgeGraphPage'))
 const NoPage = lazy(() => import('@/pages/NoPage'))
+const PortfolioPage = lazy(() => import('@/pages/PortfolioPage'))
 const PostDetailPage = lazy(() => import('@/pages/PostDetailPage'))
 const SearchResultPage = lazy(() => import('@/pages/SearchResultPage'))
 
@@ -15,6 +16,7 @@ export const ROUTES = {
   SEARCH: (searchKey: string) => `/search/${searchKey}`,
   POST_DETAIL: (id: string) => `/post/${id}`,
   GRAPH: '/graph',
+  PORTFOLIO: '/portfolio',
 }
 
 export const router = createBrowserRouter([
@@ -63,6 +65,14 @@ export const router = createBrowserRouter([
         element: (
           <Suspense fallback={<Spinner phrase='그래프 로딩중...' />}>
             <KnowledgeGraphPage />
+          </Suspense>
+        ),
+      },
+      {
+        path: ROUTES.PORTFOLIO,
+        element: (
+          <Suspense fallback={<Spinner phrase='포트폴리오 로딩중...' />}>
+            <PortfolioPage />
           </Suspense>
         ),
       },
