@@ -35,6 +35,8 @@
 
 .projectTitle {
     margin: var(--space-6) 0px 0px 0px;
+    font-size: var(--font-size-title);
+    font-weight: 600;
 }
 
 .projectInfoFooter {
