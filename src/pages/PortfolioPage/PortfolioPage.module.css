@@ -34,7 +34,7 @@
 }
 
 .heroTitle {
-  margin: var(--space-4) 0 0;
+  margin: var(--space-8) 0 0;
   font-size: var(--font-size-xl);
   font-weight: 700;
   color: var(--color-text-accent);
@@ -74,40 +74,6 @@
 .about p {
   margin: 0 0 var(--space-8);
   color: var(--color-text-muted);
-}
-
-/* ---- 한눈에 보기 ---- */
-.highlights {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
-  gap: var(--space-10);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.highlight {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  padding: var(--space-12);
-  border: 1px solid var(--color-border-muted);
-  border-radius: var(--radius);
-  background-color: var(--color-surface);
-}
-
-.highlightValue {
-  font-size: var(--font-size-xl);
-  color: var(--color-accent);
-}
-
-.highlightLabel {
-  font-weight: 700;
-}
-
-.highlightDetail {
-  font-size: var(--font-size-xs);
-  color: var(--color-text-subtle);
 }
 
 /* ---- 프로젝트 ---- */
@@ -152,15 +118,6 @@
   font-size: var(--font-size-xl);
 }
 
-.status {
-  padding: var(--space-1) var(--space-8);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-pill);
-  font-size: var(--font-size-2xs);
-  font-weight: 400;
-  color: var(--color-text-subtle);
-}
-
 .projectSubtitle {
   margin: var(--space-2) 0 0;
   color: var(--color-text-muted);
@@ -197,25 +154,6 @@
   margin: 0;
 }
 
-.projectBody {
-  display: flex;
-  gap: var(--space-20);
-}
-
-.projectText {
-  flex: 1;
-  min-width: 0;
-}
-
-.projectText > p {
-  margin: 0 0 var(--space-6);
-}
-
-.why {
-  color: var(--color-text-muted);
-  font-size: var(--font-size-sm);
-}
-
 .subheading {
   margin: var(--space-12) 0 var(--space-4);
   font-size: var(--font-size-sm);
@@ -230,15 +168,6 @@
 .bullets li {
   margin: var(--space-2) 0;
   list-style: disc;
-}
-
-.projectImage {
-  flex: 0 0 280px;
-  width: 280px;
-  aspect-ratio: 8 / 5;
-  object-fit: cover;
-  border-radius: var(--radius);
-  border: 1px solid var(--color-border-muted);
 }
 
 .projectFooter {
@@ -277,68 +206,10 @@
   font-size: var(--font-size-sm);
 }
 
-/* ---- 그 밖의 프로젝트 ---- */
-.sideGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: var(--space-12);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.sideCard {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  border: 1px solid var(--color-border-muted);
-  border-radius: var(--radius-lg);
-  background-color: var(--color-surface);
-}
-
-.sideImage {
-  width: 100%;
-  aspect-ratio: 8 / 5;
-  object-fit: cover;
-}
-
-.sideText {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-6);
-  padding: var(--space-12);
-  font-size: var(--font-size-sm);
-}
-
-.sideText p {
-  margin: 0;
-  color: var(--color-text-muted);
-}
-
-.sideTitle {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  margin: 0;
-  font-size: var(--font-size-lg);
-}
-
-.sidePeriod {
-  font-size: var(--font-size-xs);
-  font-weight: 400;
-  color: var(--color-text-subtle);
-}
-
 /* ---- 기술 ---- */
-.legend {
-  margin: 0 0 var(--space-10);
-  font-size: var(--font-size-sm);
-  color: var(--color-text-subtle);
-}
-
 .skillGroups {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: var(--space-20);
 }
 
@@ -366,16 +237,60 @@
   font-weight: 700;
 }
 
-.level {
-  letter-spacing: 0.1em;
-  color: var(--color-accent);
+.skillNotes {
+  margin: var(--space-2) 0 0;
+  padding-left: var(--space-12);
+  font-size: var(--font-size-sm);
+  font-weight: 400;
+  color: var(--color-text-muted);
 }
 
-.levelEmpty {
-  color: var(--color-border);
+.skillNotes li {
+  margin: 0;
+  list-style: disc;
 }
 
-.skillNote {
+.etc {
+  margin-top: var(--space-12);
+}
+
+/* ---- 프로젝트 이미지 ---- */
+.cover {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  margin-bottom: var(--space-15);
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border-muted);
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-10);
+  margin: var(--space-15) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gallery img {
+  display: block;
+  width: 100%;
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border-muted);
+}
+
+.subBullets {
+  margin: var(--space-2) 0 0;
+  padding-left: var(--space-12);
+}
+
+.subBullets li {
+  list-style: circle;
+}
+
+.linkNote {
   font-size: var(--font-size-xs);
   color: var(--color-text-subtle);
 }
@@ -411,20 +326,19 @@
   color: var(--color-text-subtle);
 }
 
+.thanks {
+  margin: var(--space-30) 0 var(--space-20);
+  text-align: center;
+  font-size: var(--font-size-lg);
+  color: var(--color-text-muted);
+}
+
 @media screen and (max-width: 768px) {
   .page {
     padding: 0 var(--space-12);
   }
 
-  .projectBody {
-    flex-direction: column-reverse;
-  }
-
-  .projectImage {
-    flex-basis: auto;
-    width: 100%;
-  }
-
+  .gallery,
   .skillGroups,
   .columns {
     grid-template-columns: 1fr;
@@ -456,9 +370,10 @@
     break-after: avoid;
   }
 
-  .project,
-  .sideCard,
-  .highlight,
+  .projectHeader,
+  .meta,
+  .cover,
+  .gallery,
   .timeline li,
   .skills li {
     break-inside: avoid;
@@ -466,15 +381,7 @@
 
   .project {
     padding: var(--space-15);
-  }
-
-  .projectImage {
-    flex-basis: 200px;
-    width: 200px;
-  }
-
-  .sideGrid {
-    grid-template-columns: repeat(3, 1fr);
+    break-before: page;
   }
 
   .link {

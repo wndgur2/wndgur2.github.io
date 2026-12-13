@@ -1,22 +1,21 @@
-import styles from './PortfolioPage.module.css'
-
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 
 import {
-  ABOUT,
   AWARDS,
   CERTIFICATES,
   EDUCATION,
-  FEATURED,
-  type FeaturedProject,
-  HIGHLIGHTS,
-  type PortfolioLink,
+  ETC_STACKS,
+  INTRO,
   PROFILE,
-  SIDE_PROJECTS,
+  PROJECT_LINK_NOTES,
+  PROJECTS,
   STACKS,
+  type PortfolioLink,
+  type PortfolioProject,
 } from '@/features/portfolio/content'
 import useDocumentTitle from '@/hooks/useDocumentTitle'
+import styles from './PortfolioPage.module.css'
 
 export const PORTFOLIO_PDF_PATH = '/pdf/LeeJunghyeok_Portfolio.pdf'
 
@@ -83,23 +82,31 @@ function Section({
   )
 }
 
-function ProjectArticle({ project }: { project: FeaturedProject }) {
+function ProjectArticle({
+  project,
+  index,
+}: {
+  project: PortfolioProject
+  index: number
+}) {
+  const linkNote = PROJECT_LINK_NOTES[project.id]
   return (
     <article className={styles.project} id={project.id}>
+      <img
+        className={styles.cover}
+        src={project.cover}
+        alt={`Project ${index + 1} ${project.title}, ${project.subtitle}`}
+        loading='lazy'
+      />
       <header className={styles.projectHeader}>
         <div>
-          <h3 className={styles.projectTitle}>
-            {project.title}
-            {project.status ? (
-              <span className={styles.status}>{project.status}</span>
-            ) : null}
-          </h3>
+          <h3 className={styles.projectTitle}>{project.heading}</h3>
           <p className={styles.projectSubtitle}>{project.subtitle}</p>
         </div>
-        {project.badge ? (
-          <p className={styles.badge}>{project.badge}</p>
-        ) : null}
       </header>
+
+      <h4 className={styles.subheading}>배경</h4>
+      <p>{project.background}</p>
 
       <dl className={styles.meta}>
         <div>
@@ -110,47 +117,67 @@ function ProjectArticle({ project }: { project: FeaturedProject }) {
           <dt>인원</dt>
           <dd>{project.team}</dd>
         </div>
-        <div>
-          <dt>역할</dt>
-          <dd>{project.role}</dd>
-        </div>
+        {project.role ? (
+          <div>
+            <dt>역할</dt>
+            <dd>{project.role}</dd>
+          </div>
+        ) : null}
       </dl>
 
-      <div className={styles.projectBody}>
-        <div className={styles.projectText}>
-          <p>{project.summary}</p>
-          {project.why?.map(item => (
-            <p key={item.question} className={styles.why}>
-              <strong>{item.question}</strong> {item.answer}
-            </p>
-          ))}
-          <h4 className={styles.subheading}>한 일</h4>
-          <ul className={styles.bullets}>
-            {project.contributions.map(item => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-          <h4 className={styles.subheading}>결과</h4>
+      <h4 className={styles.subheading}>기술 스택</h4>
+      <Stack items={project.stack} />
+
+      <h4 className={styles.subheading}>{project.tasksTitle ?? '주요 업무'}</h4>
+      <ul className={styles.bullets}>
+        {project.tasks.map(item => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
+
+      <h4 className={styles.subheading}>세부 경험</h4>
+      <ul className={styles.bullets}>
+        {project.details.map(item => (
+          <li key={item.text}>
+            {item.text}
+            {item.sub ? (
+              <ul className={styles.subBullets}>
+                {item.sub.map(sub => (
+                  <li key={sub}>{sub}</li>
+                ))}
+              </ul>
+            ) : null}
+          </li>
+        ))}
+      </ul>
+
+      {project.results.length > 0 ? (
+        <>
+          <h4 className={styles.subheading}>성과</h4>
           <ul className={styles.bullets}>
             {project.results.map(item => (
               <li key={item}>{item}</li>
             ))}
           </ul>
-        </div>
-        {project.thumbnail ? (
-          <img
-            className={styles.projectImage}
-            src={project.thumbnail}
-            alt={`${project.title} 화면`}
-            loading='lazy'
-          />
-        ) : null}
-      </div>
+        </>
+      ) : null}
 
-      <footer className={styles.projectFooter}>
-        <Stack items={project.stack} />
-        <Links links={project.links} />
-      </footer>
+      {project.links.length > 0 ? (
+        <footer className={styles.projectFooter}>
+          <Links links={project.links} />
+          {linkNote ? (
+            <span className={styles.linkNote}>{linkNote}</span>
+          ) : null}
+        </footer>
+      ) : null}
+
+      <ul className={styles.gallery}>
+        {project.images.map(image => (
+          <li key={image.src}>
+            <img src={image.src} alt={image.alt} loading='lazy' />
+          </li>
+        ))}
+      </ul>
     </article>
   )
 }
@@ -166,12 +193,9 @@ export default function PortfolioPage() {
   return (
     <div className={styles.page}>
       <header className={styles.hero}>
-        <p className={styles.heroKicker}>
-          {PROFILE.nameEn} · Portfolio {PROFILE.updated}
-        </p>
-        <h1 className={styles.heroName}>{PROFILE.name}</h1>
+        <p className={styles.heroKicker}>{PROFILE.nameEn} · Portfolio</p>
         <p className={styles.heroTitle}>{PROFILE.title}</p>
-        <p className={styles.heroTagline}>{PROFILE.tagline}</p>
+        <h1 className={styles.heroName}>{PROFILE.name}</h1>
         <ul className={styles.contact}>
           <li>
             <a className={styles.link} href={`mailto:${PROFILE.email}`}>
@@ -179,10 +203,10 @@ export default function PortfolioPage() {
             </a>
           </li>
           <li>
-            <SmartLink href={PROFILE.github}>github.com/wndgur2</SmartLink>
+            <SmartLink href={PROFILE.blog}>wndgur2.github.io</SmartLink>
           </li>
           <li>
-            <SmartLink href={PROFILE.blog}>wndgur2.github.io</SmartLink>
+            <SmartLink href={PROFILE.github}>github.com/wndgur2</SmartLink>
           </li>
           <li className={styles.noPrint}>
             <a
@@ -198,108 +222,18 @@ export default function PortfolioPage() {
 
       <Section id='about' title='About'>
         <div className={styles.about}>
-          {ABOUT.map(paragraph => (
+          {INTRO.map(paragraph => (
             <p key={paragraph}>{paragraph}</p>
           ))}
         </div>
       </Section>
 
-      <Section id='highlights' title='한눈에 보기'>
-        <ul className={styles.highlights}>
-          {HIGHLIGHTS.map(item => (
-            <li key={item.label} className={styles.highlight}>
-              <strong className={styles.highlightValue}>{item.value}</strong>
-              <span className={styles.highlightLabel}>{item.label}</span>
-              <span className={styles.highlightDetail}>{item.detail}</span>
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      <Section id='projects' title='주요 프로젝트'>
-        <nav aria-label='프로젝트 목차' className={styles.toc}>
-          <ol>
-            {FEATURED.map(project => (
-              <li key={project.id}>
-                <a className={styles.link} href={`#${project.id}`}>
-                  {project.title}
-                </a>
-                <span className={styles.tocBadge}>
-                  {project.badge ?? project.subtitle}
-                </span>
-              </li>
-            ))}
-          </ol>
-        </nav>
-        {FEATURED.map(project => (
-          <ProjectArticle key={project.id} project={project} />
-        ))}
-      </Section>
-
-      <Section id='side-projects' title='그 밖의 프로젝트'>
-        <ul className={styles.sideGrid}>
-          {SIDE_PROJECTS.map(project => (
-            <li key={project.id} className={styles.sideCard}>
-              {project.thumbnail ? (
-                <img
-                  className={styles.sideImage}
-                  src={project.thumbnail}
-                  alt=''
-                  loading='lazy'
-                />
-              ) : null}
-              <div className={styles.sideText}>
-                <h3 className={styles.sideTitle}>
-                  {project.title}
-                  <span className={styles.sidePeriod}>{project.period}</span>
-                </h3>
-                <p>{project.summary}</p>
-                <Stack items={project.stack} />
-                <Links links={project.links} />
-              </div>
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      <Section id='skills' title='기술'>
-        <p className={styles.legend}>
-          ●●● 주력 (여러 프로젝트와 운영) · ●● 실무 (직접 적용) · ● 경험
-        </p>
-        <div className={styles.skillGroups}>
-          {STACKS.map(group => (
-            <div key={group.group}>
-              <h3 className={styles.skillGroup}>{group.group}</h3>
-              <ul className={styles.skills}>
-                {group.items.map(item => (
-                  <li key={item.name}>
-                    <span className={styles.skillName}>
-                      {item.name}
-                      <span
-                        className={styles.level}
-                        aria-label={`숙련도 3단계 중 ${item.level}`}
-                      >
-                        {'●'.repeat(item.level)}
-                        <span className={styles.levelEmpty}>
-                          {'●'.repeat(3 - item.level)}
-                        </span>
-                      </span>
-                    </span>
-                    <span className={styles.skillNote}>{item.note}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </Section>
-
       <div className={styles.columns}>
-        <Section id='education' title='학력'>
+        <Section id='education' title='Education'>
           <ul className={styles.timeline}>
             {EDUCATION.map(item => (
               <li key={item.title}>
-                <span className={styles.date}>{item.period}</span>
+                <span className={styles.date}>{item.date}</span>
                 <span>
                   <strong>{item.title}</strong>
                   <span className={styles.detail}>{item.detail}</span>
@@ -309,7 +243,7 @@ export default function PortfolioPage() {
           </ul>
         </Section>
 
-        <Section id='awards' title='수상'>
+        <Section id='awards' title='Awards'>
           <ul className={styles.timeline}>
             {AWARDS.map(item => (
               <li key={item.title}>
@@ -323,7 +257,7 @@ export default function PortfolioPage() {
           </ul>
         </Section>
 
-        <Section id='certificates' title='자격·어학'>
+        <Section id='certificates' title='Certificates'>
           <ul className={styles.timeline}>
             {CERTIFICATES.map(item => (
               <li key={item.title}>
@@ -334,6 +268,52 @@ export default function PortfolioPage() {
           </ul>
         </Section>
       </div>
+
+      <Section id='stacks' title='Stacks'>
+        <div className={styles.skillGroups}>
+          {STACKS.map(group => (
+            <div key={group.group}>
+              <h3 className={styles.skillGroup}>{group.group}</h3>
+              <ul className={styles.skills}>
+                {group.items.map(item => (
+                  <li key={item.name}>
+                    <span className={styles.skillName}>{item.name}</span>
+                    <ul className={styles.skillNotes}>
+                      {item.notes.map(note => (
+                        <li key={note}>{note}</li>
+                      ))}
+                    </ul>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <div className={styles.etc}>
+          <h3 className={styles.skillGroup}>ETC</h3>
+          <Stack items={ETC_STACKS} />
+        </div>
+      </Section>
+
+      <Section id='projects' title='Projects'>
+        <nav aria-label='프로젝트 목차' className={styles.toc}>
+          <ol>
+            {PROJECTS.map(project => (
+              <li key={project.id}>
+                <a className={styles.link} href={`#${project.id}`}>
+                  {project.heading}
+                </a>
+                <span className={styles.tocBadge}>{project.tocNote}</span>
+              </li>
+            ))}
+          </ol>
+        </nav>
+        {PROJECTS.map((project, index) => (
+          <ProjectArticle key={project.id} project={project} index={index} />
+        ))}
+      </Section>
+
+      <p className={styles.thanks}>감사합니다.</p>
     </div>
   )
 }

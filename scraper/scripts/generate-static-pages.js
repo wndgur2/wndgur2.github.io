@@ -76,7 +76,7 @@ async function main() {
     renderPortfolioPage(template, {
       title: '이중혁 포트폴리오',
       description:
-        '운영까지 책임지는 프론트엔드 개발자 이중혁의 이력서와 포트폴리오. Memento, PWAndora, Loop, Chatty, Cat Chess 등.',
+        '스스로 움직이는 개발자 이중혁의 포트폴리오. Cat Chess, Bee Careful, PWAndora, 개인 기술 블로그, 땅땅땅, Memento.',
       image: '/images/wndgur2.github.io.jpeg',
     }),
     'utf8',
