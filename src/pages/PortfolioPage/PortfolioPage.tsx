@@ -78,21 +78,35 @@ function SlideView({ slide, index }: { slide: Slide; index: number }) {
             </filter>
           </defs>
         )}
-        {slide.lines.map(line => (
+        {slide.rects?.map((rect, i) => (
+          <rect
+            key={i}
+            x={rect.x}
+            y={rect.y}
+            width={rect.w}
+            height={rect.h}
+            rx={rect.rx}
+            fill={rect.fill ?? 'none'}
+            stroke={rect.stroke}
+            strokeWidth={rect.sw}
+          />
+        ))}
+        {slide.lines.map((line, i) => (
           <text
             filter={
               hasShadow(slide, line) ? `url(#${slide.id}-shadow)` : undefined
             }
-            key={`${line.x}-${line.y}`}
+            key={i}
             x={line.x}
             y={line.y}
             fontSize={line.s}
+            textAnchor={line.a}
             textLength={line.w}
             lengthAdjust={line.w ? 'spacingAndGlyphs' : undefined}
             className={styles.line}
           >
-            {runsOf(line).map((run, i) => (
-              <Run key={i} run={run} color={slide.color} />
+            {runsOf(line).map((run, j) => (
+              <Run key={j} run={run} color={slide.color} />
             ))}
           </text>
         ))}

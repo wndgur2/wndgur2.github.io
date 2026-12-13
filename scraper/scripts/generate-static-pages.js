@@ -76,7 +76,7 @@ async function main() {
     renderPortfolioPage(template, {
       title: '이중혁 포트폴리오',
       description:
-        '스스로 움직이는 개발자 이중혁의 포트폴리오. Cat Chess, Bee Careful, PWAndora, 개인 기술 블로그, 땅땅땅, Memento.',
+        'Product Engineer 이중혁의 포트폴리오. Upstage 인턴 경력, feelers, PolyGraphics, Cat Chess, Bee Careful, PWAndora, 개인 기술 블로그, 땅땅땅, Memento.',
       image: '/images/wndgur2.github.io.jpeg',
     }),
     'utf8',

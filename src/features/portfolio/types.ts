@@ -20,6 +20,21 @@ export interface SlideLine {
   /** 원본에서 이 줄이 차지한 폭. 글꼴 차이로 줄 길이가 달라지지 않게 맞춘다. 글을 고치면 지운다. */
   w?: number
   r: string | SlideRun[]
+  /** end면 x가 줄의 오른쪽 끝이다 */
+  a?: 'end'
+}
+
+/** 칩 테두리·막대그래프 같은 단순 도형 */
+export interface SlideRect {
+  x: number
+  y: number
+  w: number
+  h: number
+  rx?: number
+  fill?: string
+  stroke?: string
+  /** 테두리 두께 */
+  sw?: number
 }
 
 export interface Slide {
@@ -36,4 +51,6 @@ export interface Slide {
   plainLinks?: boolean
 
   lines: SlideLine[]
+  /** 글자 아래에 그리는 도형 */
+  rects?: SlideRect[]
 }
