@@ -244,7 +244,6 @@ export const PROJECTS: PortfolioProject[] = [
     results: ['출시 첫 달 300회 이상 접속 수 달성'],
     links: [
       { label: '서비스 URL', href: 'https://catchess.sam-lee.cloud' },
-      { label: 'GitHub', href: 'https://github.com/wndgur2/CatChess' },
     ],
     images: [
       { src: `${IMG}/catchess-1.webp`, alt: 'Cat Chess 게임 화면' },
